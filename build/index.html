@@ -111,7 +111,7 @@ h1 span{color:var(--pink)}
   function tile(c){
     var u=esc(c.ebayUrl),pic=c.photoUrl?'<img class="photo" src="'+esc(c.photoUrl.replace(/s-l\d+\./,"s-l500."))+'" alt="'+esc(title(c.name))+'" loading="lazy">':'';
     return '<div class="tile"><a class="art sq" href="'+u+'">'+pic+'</a>'
-      +'<div class="pills"><span class="pill c">NM</span><span class="pill">'+esc(c._type)+'</span></div>'
+      +'<div class="pills"><span class="pill c">NM</span><span class="pill">'+esc(c._type||"You pick")+'</span></div>'
       +'<a class="name" href="'+u+'">'+esc(title(c.name))+'</a>'
       +'<div class="info"><span>'+esc(c._set||"Mixed sets")+'</span><span class="p">'+money(c)+'</span></div>'
       +'<a class="buy" href="'+u+'">Choose your cards →</a></div>';
