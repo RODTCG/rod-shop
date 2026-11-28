@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Build Your Set | ROD TCG</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Commons, uncommons, holos and reverse holos priced per card. Filter by set and type, then pick your cards on eBay.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chivo:wght@400;800&display=swap" rel="stylesheet">
@@ -103,7 +102,7 @@ h1 span{color:var(--pink)}
     m=n.split(/\s+(?=reverse\b|holos?\b|common\b|uncommon\b|you pick\b|pick your\b|cosmos\b|pikachu \d|complete your\b)/i)[0];
     return m!==n?m:(c.set&&!/^http/.test(c.set)?c.set:"");
   }
-  function typeOf(c){var n=c.name||"";return /common/i.test(n)?"Common & Uncommon":/cosmos/i.test(n)?"Cosmos Holo":/reverse|holo/i.test(n)?"Reverse Holo & Holo":"Pick your card"}
+  function typeOf(c){var n=c.name||"";return /common/i.test(n)?"Common & Uncommon":/cosmos/i.test(n)?"Cosmos Holo":/reverse|holo/i.test(n)?"Reverse Holo & Holo":""}
   function money(c){var n=parseFloat(c.listPrice);return isNaN(n)?"See listing":"$"+n.toFixed(2)+" each"}
   function chips(id,all,vals){
     $(id).innerHTML=[""].concat(vals).map(function(v){return '<button type="button" data-v="'+esc(v)+'">'+esc(v||all)+'</button>'}).join("");
