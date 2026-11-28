@@ -44,11 +44,25 @@ h1 span{color:var(--pink)}
 .empty{text-align:center;color:var(--muted);padding:48px;border:2px dashed var(--line);border-radius:16px;display:none;margin-bottom:40px}
 @media(max-width:820px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar #q{grid-column:1/-1}.bar #sort{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
 @media(prefers-reduced-motion:reduce){.art{transition:none}}
-.filters{display:grid;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.filters .lbl{font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:inherit;font-size:.875rem;font-weight:800;cursor:pointer;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:.35em .95em}
-.chips button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:10px;grid-template-columns:2fr 1.3fr 1.3fr 1fr}
+.bar input,.bar select{width:100%;font:inherit;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:.55em 1em;min-width:0}
+.bar select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2.2em}
+.bar input:focus,.bar select:focus{outline:none;border-color:var(--cyan)}
+.dd{position:relative;min-width:0}
+.dd-btn{width:100%;font:inherit;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:.55em 2.2em .55em 1em;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.dd-btn:focus-visible,.dd.open .dd-btn{outline:none;border-color:var(--cyan)}
+.dd-cur{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-list{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:min(320px,90vw);max-height:min(60vh,420px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.dd-opt{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-weight:800;color:var(--text);background:none;border:0;border-radius:8px;padding:.5em .75em;text-align:left;cursor:pointer}
+.dd-opt:hover,.dd-opt:focus-visible{background:var(--hover);outline:none}
+.dd-opt[aria-selected="true"]{background:var(--cyan);color:var(--bg)}
+.sym{width:24px;height:24px;object-fit:contain;flex:none}
+.sym.none{visibility:hidden}
+.sym.r{width:44px;height:26px;box-sizing:border-box;padding:3px 6px;background:#E4E1EE;border-radius:7px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.bar option{background:var(--panel);color:var(--text)}
+.bar input::placeholder{color:var(--muted)}
+#sort .dd-list{left:auto;right:0}
+@media(max-width:820px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar #q{grid-column:1/-1}.bar .dd{position:static}.bar .dd-list,.bar #sort .dd-list{left:0;right:0;top:auto;margin-top:6px;width:auto;min-width:0;max-width:none}.dd-opt span:last-child{min-width:0;overflow-wrap:anywhere}}
 .art.sq{aspect-ratio:1}
 .art.sq img.photo{object-fit:contain}
 .buy{display:block;text-align:center;text-decoration:none;font-weight:800;background:var(--pink);color:var(--bg);border-radius:999px;padding:.5em 1em}
@@ -71,10 +85,22 @@ h1 span{color:var(--pink)}
   <div class="crumbs"><a href="https://rod-tcg.com/">Home</a> / <a href="https://rod-tcg.com/shop/">Shop</a> / Build Your Set</div>
   <h1>Build your <span>set</span></h1>
   <p class="sub">Commons, uncommons, holos and reverse holos, priced per card. Open a listing on eBay, choose the cards you want from the dropdown, and check out with eBay's buyer protection.</p>
-  <div class="filters">
-    <div><div class="lbl">Set</div><div class="chips" id="set" role="group" aria-label="Set"></div></div>
-    <div><div class="lbl">Type</div><div class="chips" id="type" role="group" aria-label="Type"></div></div>
+  <div class="bar" role="search">
+    <input id="q" type="search" placeholder="Search name or set" aria-label="Search listings" autocomplete="off">
+    <div class="dd" id="set">
+      <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-cur">All sets</span></button>
+      <div class="dd-list" role="listbox" aria-label="Set" hidden></div>
+    </div>
+    <div class="dd" id="type">
+      <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-cur">All types</span></button>
+      <div class="dd-list" role="listbox" aria-label="Type" hidden></div>
+    </div>
+    <div class="dd" id="sort">
+      <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-cur">Newest</span></button>
+      <div class="dd-list" role="listbox" aria-label="Sort" hidden></div>
+    </div>
   </div>
+
   <div class="meta"><span id="count" aria-live="polite">Loading…</span><button id="clear" hidden>Clear filters</button></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty">No listings for that combination yet.</p>
@@ -91,7 +117,169 @@ h1 span{color:var(--pink)}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var items=[],f={set:"",type:""};
+  var items=[];
+  var SYM_REMOTE="https://pokesymbols.com/images/tcg/sets/symbols/";
+  var POKEBALL="../img/pokeball.svg";
+  var PROMO_IMG="https://rodtcg.wordpress.com/wp-content/uploads/2026/10/black-star-promo.png";
+  var RAR_REMOTE="https://pokesymbols.com/images/tcg/rarities/";
+  var SYMS={
+    "30th Celebration": [
+     "30th-celebration",
+     "30th-celebration"
+    ],
+    "Delta Reign": [
+     "delta-reign",
+     "delta-reign"
+    ],
+    "Paldean Fates": [
+     "paldean-fates",
+     "paldean-fates"
+    ],
+    "White Flare": [
+     "white-flare",
+     "white-flare"
+    ],
+    "Fusion Strike": [
+     "fusion-strike",
+     "fusion-strike"
+    ],
+    "Ascended Heroes": [
+     "ascended-heroes",
+     "ascended-heroes"
+    ],
+    "Chaos Rising": [
+     "chaos-rising",
+     "chaos-rising"
+    ],
+    "Chilling Reign": [
+     "chilling-reign",
+     "chilling-reign"
+    ],
+    "XY: Evolutions": [
+     "xy-evolutions",
+     "xy-evolutions"
+    ],
+    "Evolutions": [
+     "xy-evolutions",
+     "xy-evolutions"
+    ],
+    "Journey Together": [
+     "journey-together",
+     "journey-together"
+    ],
+    "Mega Evolution": [
+     "mega-evolution",
+     "mega-evolution"
+    ],
+    "ME: 30th Celebration": [
+     "30th-celebration",
+     "30th-celebration"
+    ],
+    "Paradox Rift": [
+     "paradox-rift",
+     "paradox-rift"
+    ],
+    "Perfect Order": [
+     "perfect-order",
+     "perfect-order"
+    ],
+    "Phantasmal Flames": [
+     "phantasmal-flames",
+     "phantasmal-flames"
+    ],
+    "Pitch Black": [
+     "pitch-black",
+     "pitch-black"
+    ],
+    "Pokemon GO": [
+     "pokemon-go",
+     "pokemon-go"
+    ],
+    "Stellar Crown": [
+     "stellar-crown",
+     "stellar-crown"
+    ],
+    "Surging Sparks": [
+     "surging-sparks",
+     "surging-sparks"
+    ],
+    "Twilight Masquerade": [
+     "twilight-masquerade",
+     "twilight-masquerade"
+    ],
+    "SWSH Black Star Promo": [
+     "swsh-promo",
+     "_promo"
+    ],
+    "Paldea Evolved": [
+     "paldea-evolved",
+     "paldea-evolved"
+    ],
+    "Prismatic Evolutions": [
+     "prismatic-evolutions",
+     "prismatic-evolutions"
+    ],
+    "Shrouded Fable": [
+     "shrouded-fable",
+     "shrouded-fable"
+    ],
+    "ME: 30th Celebration Classic Collection": [
+     "30th-celebration",
+     "30th-celebration"
+    ],
+    "Celebrations": [
+     "celebrations",
+     "celebrations"
+    ],
+    "Crown Zenith": [
+     "crown-zenith",
+     "crown-zenith"
+    ],
+    "Lost Origin": [
+     "lost-origin",
+     "lost-origin"
+    ],
+    "Obsidian Flames": [
+     "obsidian-flames",
+     "obsidian-flames"
+    ],
+    "Scarlet & Violet": [
+     "scarlet-and-violet",
+     "scarlet-and-violet"
+    ],
+    "Vivid Voltage": [
+     "vivid-voltage",
+     "vivid-voltage"
+    ],
+    "Trick or Trade BOOster": [
+     "trick-or-trade",
+     "trick-or-trade"
+    ],
+    "151": [
+     "151",
+     "151"
+    ],
+    "Battle Styles": [
+     "battle-styles",
+     "battle-styles"
+    ],
+    "Brilliant Stars": [
+     "brilliant-stars",
+     "brilliant-stars"
+    ],
+    "Destined Rivals": [
+     "destined-rivals",
+     "destined-rivals"
+    ],
+    "Evolving Skies": [
+     "evolving-skies",
+     "evolving-skies"
+    ],
+    "Silver Tempest": [
+     "silver-tempest",
+     "silver-tempest"
+    ]
+};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
   function title(n){return String(n||"").replace(/^\s*pok[eé]mon\s+(tcg\s+)?/i,"").replace(/\s+(near mint|nm)\s*$/i,"")}
   // Set and type are read from the eBay title, so new listings sort themselves
@@ -104,10 +292,42 @@ h1 span{color:var(--pink)}
   }
   function typeOf(c){var n=c.name||"";return /common/i.test(n)?"Common & Uncommon":/cosmos/i.test(n)?"Cosmos Holo":/reverse|holo/i.test(n)?"Reverse Holo & Holo":""}
   function money(c){var n=parseFloat(c.listPrice);return isNaN(n)?"See listing":"$"+n.toFixed(2)+" each"}
-  function chips(id,all,vals){
-    $(id).innerHTML=[""].concat(vals).map(function(v){return '<button type="button" data-v="'+esc(v)+'">'+esc(v||all)+'</button>'}).join("");
-    $(id).addEventListener("click",function(e){var b=e.target.closest("button");if(b){f[id]=b.getAttribute("data-v");render()}});
+  function symImg(name){
+    var m=SYMS[name],src,loc="",rem="";
+    if(m){loc="../symbols/"+m[0]+".png";rem=SYM_REMOTE+m[1]+".png";src=loc}
+    else if(/promo/i.test(name)){src=PROMO_IMG}
+    else return '<img class="sym" alt="" loading="lazy" src="'+POKEBALL+'">';
+    return '<img class="sym" alt="" loading="lazy" src="'+esc(src)+'" data-rem="'+esc(rem)+'" onerror="symErr(this)">';
   }
+  window.symErr=function(i){var r=i.getAttribute("data-rem");if(r&&i.src.indexOf(r)<0){i.src=r}else if(i.src.indexOf(POKEBALL)<0){i.removeAttribute("onerror");i.src=POKEBALL}else{i.classList.add("none")}};
+
+  function makeDD(id,allText,icon){
+    var root=$(id),btn=root.querySelector(".dd-btn"),cur=root.querySelector(".dd-cur"),list=root.querySelector(".dd-list"),val="",items=[],api={onchange:null};
+    function labelOf(v){for(var i=0;i<items.length;i++)if(items[i][0]===v)return items[i][1];return v}
+    var ic=icon||function(){return ""};
+    function show(){cur.innerHTML=val?ic(val)+'<span>'+esc(labelOf(val))+'</span>':esc(allText)}
+    function close(){list.hidden=true;root.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+    function open(){list.hidden=false;root.classList.add("open");btn.setAttribute("aria-expanded","true");var sel=list.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"nearest"})}
+    function pick(v){val=v;show();paint();close();btn.focus();if(api.onchange)api.onchange()}
+    function paint(){[].forEach.call(list.children,function(o){o.setAttribute("aria-selected",o.getAttribute("data-v")===val?"true":"false")})}
+    api.fill=function(list_){
+      items=list_;
+      list.innerHTML=[["",allText]].concat(items).map(function(it){return '<button type="button" class="dd-opt" role="option" data-v="'+esc(it[0])+'">'+(icon?(it[0]?icon(it[0]):'<span class="sym none"></span>'):"")+'<span>'+esc(it[1])+'</span></button>'}).join("");
+      paint();show();
+    };
+    Object.defineProperty(api,"value",{get:function(){return val},set:function(v){val=items.some(function(i){return i[0]===v})?v:"";show();paint()}});
+    btn.addEventListener("click",function(){list.hidden?open():close()});
+    list.addEventListener("click",function(e){var o=e.target.closest(".dd-opt");if(o)pick(o.getAttribute("data-v"))});
+    document.addEventListener("click",function(e){if(!root.contains(e.target))close()});
+    root.addEventListener("keydown",function(e){if(e.key==="Escape"){close();btn.focus()}});
+    return api;
+  }
+  var TYPE_ICONS={"Common & Uncommon":["common","uncommon"],"Reverse Holo & Holo":["rare"],"Cosmos Holo":["rare"]};
+  function typeImg(t){
+    return (TYPE_ICONS[t]||[]).map(function(f){return '<img class="sym r" alt="" loading="lazy" src="../rarities/'+f+'.png" data-rem="'+RAR_REMOTE+f+'.png" onerror="symErr(this)">'}).join("")||'<span class="sym r none"></span>';
+  }
+  var selS=makeDD("set","All sets",symImg),selT=makeDD("type","All types",typeImg),selSort=makeDD("sort","Newest",null),q=$("q");
+  selSort.fill([["low","Price: low to high"],["high","Price: high to low"],["name","Name A\u2013Z"]]);
   function tile(c){
     var u=esc(c.ebayUrl),pic=c.photoUrl?'<img class="photo" src="'+esc(c.photoUrl.replace(/s-l\d+\./,"s-l500."))+'" alt="'+esc(title(c.name))+'" loading="lazy">':'';
     return '<div class="tile"><a class="art sq" href="'+u+'">'+pic+'</a>'
@@ -116,21 +336,30 @@ h1 span{color:var(--pink)}
       +'<div class="info"><span>'+esc(c._set||"Mixed sets")+'</span><span class="p">'+money(c)+'</span></div>'
       +'<a class="buy" href="'+u+'">Choose your cards →</a></div>';
   }
+  function price(c){var n=parseFloat(c.listPrice);return isNaN(n)?Infinity:n}
   function render(){
-    var list=items.filter(function(c){return (!f.set||c._set===f.set)&&(!f.type||c._type===f.type)});
-    ["set","type"].forEach(function(id){Array.prototype.forEach.call($(id).children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===f[id])})});
+    var words=q.value.trim().toLowerCase().split(/\s+/),o=selSort.value;
+    var list=items.filter(function(c){
+      var hay=[c.name,c._set,c._type].join(" ").toLowerCase();
+      return (!selS.value||c._set===selS.value)&&(!selT.value||c._type===selT.value)&&words.every(function(w){return hay.indexOf(w)>=0});
+    });
+    if(o==="low")list.sort(function(a,b){return price(a)-price(b)});
+    else if(o==="high")list.sort(function(a,b){return price(b)-price(a)});
+    else if(o==="name")list.sort(function(a,b){return title(a.name).localeCompare(title(b.name))});
+    else list.sort(function(a,b){return (b.listedAt||"").localeCompare(a.listedAt||"")});
     $("grid").innerHTML=list.map(tile).join("");
     $("count").textContent=list.length+" listing"+(list.length===1?"":"s");
     $("empty").style.display=list.length?"none":"block";
-    $("clear").hidden=!(f.set||f.type);
+    $("clear").hidden=!(q.value||selS.value||selT.value);
   }
-  $("clear").addEventListener("click",function(){f.set=f.type="";render()});
+  selS.onchange=selT.onchange=selSort.onchange=render;
+  q.addEventListener("input",render);
+  $("clear").addEventListener("click",function(){q.value="";selS.value="";selT.value="";render()});
   fetch("../cards.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
     items=(d.cards||[]).filter(function(c){return c.kind!=="sealed"&&(c.kind==="bulk"||/you pick|pick your card/i.test(c.name||""))});
     items.forEach(function(c){c._set=setOf(c);c._type=typeOf(c)});
-    items.sort(function(a,b){return (b.listedAt||"").localeCompare(a.listedAt||"")});
     var uniq=function(k){return items.map(function(c){return c[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort()};
-    chips("set","All sets",uniq("_set"));chips("type","All types",uniq("_type"));render();
+    var pairs=function(k){return uniq(k).map(function(v){return [v,v]})};selS.fill(pairs("_set"));selT.fill(pairs("_type"));render();
   }).catch(function(){$("count").textContent="Couldn't load the listings. Please refresh, or see every listing on eBay."});
 })();
 </script>
