@@ -121,6 +121,7 @@ h1 span{color:var(--pink)}
   var items=[];
   var SYM_REMOTE="https://pokesymbols.com/images/tcg/sets/symbols/";
   var POKEBALL="../img/pokeball.svg";
+  var POKE_SETS={};
   var PROMO_IMG="https://rodtcg.wordpress.com/wp-content/uploads/2026/10/black-star-promo.png";
   var RAR_REMOTE="https://pokesymbols.com/images/tcg/rarities/";
   var SYMS={
@@ -297,6 +298,8 @@ h1 span{color:var(--pink)}
     var m=SYMS[name],src,loc="",rem="";
     if(m){loc="../symbols/"+m[0]+".png";rem=SYM_REMOTE+m[1]+".png";src=loc}
     else if(/promo/i.test(name)){src=PROMO_IMG}
+    else if(/naruto/i.test(name)){return '<img class="sym" alt="" loading="lazy" src="../symbols/naruto.png">'}
+    else if(!POKE_SETS[name])return '<span class="sym none"></span>';
     else return '<img class="sym" alt="" loading="lazy" src="'+POKEBALL+'">';
     return '<img class="sym" alt="" loading="lazy" src="'+esc(src)+'" data-rem="'+esc(rem)+'" onerror="symErr(this)">';
   }
@@ -358,7 +361,7 @@ h1 span{color:var(--pink)}
   $("clear").addEventListener("click",function(){q.value="";selS.value="";selT.value="";render()});
   fetch("../cards.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
     items=(d.cards||[]).filter(function(c){return c.kind!=="sealed"&&(c.kind==="bulk"||/you pick|pick your card/i.test(c.name||""))});
-    items.forEach(function(c){c._set=setOf(c);c._type=typeOf(c)});
+    items.forEach(function(c){c._set=setOf(c);c._type=typeOf(c);if(/pok[eé]mon/i.test(c.name||"")||SYMS[c._set])POKE_SETS[c._set]=1});
     var uniq=function(k){return items.map(function(c){return c[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort()};
     var pairs=function(k){return uniq(k).map(function(v){return [v,v]})};selS.fill(pairs("_set"));selT.fill(pairs("_type"));render();
   }).catch(function(){$("count").textContent="Couldn't load the listings. Please refresh, or see every listing on eBay."});
