@@ -52,14 +52,12 @@
     ]
   },
   "Delta Reign Elite Trainer Box": {
-    "comingSoon": true,
-    "releaseDate": "November 6",
     "titleTop": "Delta Reign",
     "titleBottom": "Elite Trainer Box",
     "accent": "#7CDC3C",
     "glow": "rgba(124,220,60,.42)",
     "hero": "img/delta-reign-etb.webp",
-    "blurb": "The newest Mega Evolution Elite Trainer Box is on the way. It brings nine Delta Reign booster packs, a full-art foil Kyogre promo and everything you need to sleeve up and start playing, all in one box. We'll list it factory sealed on eBay as soon as it lands, so check back for the drop.",
+    "blurb": "Nine Delta Reign booster packs, a full-art foil Kyogre promo and everything you need to sleeve up and start playing, all in one box. It's factory sealed and ships from our shop with the same care we give every card, so it's ready to rip open at your kitchen table.",
     "highlights": [
       {
         "n": "9",
@@ -99,6 +97,9 @@
       "1 plastic coin",
       "1 collector's box with dividers",
       "1 code card for Pokémon Trading Card Game Live"
+    ],
+    "ebayItemIds": [
+      "940072093841"
     ]
   },
   "Mega Evolution Ascended Heroes Elite Trainer Box": {
@@ -150,15 +151,7 @@
       "1 code card for Pokémon Trading Card Game Live"
     ]
   },
-  "_upcoming": [
-    {
-      "name": "Delta Reign Elite Trainer Box",
-      "set": "Delta Reign",
-      "productType": "Elite Trainer Box",
-      "hero": "img/delta-reign-etb.webp",
-      "glow": "rgba(124,220,60,.42)"
-    }
-  ],
+  "_upcoming": [],
   "Prismatic Evolutions Premium Figure Collection": {
     "titleTop": "Prismatic Evolutions",
     "titleBottom": "Premium Figure Collection",
