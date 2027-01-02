@@ -105,15 +105,21 @@ jobs:
 
 
           def active(tok):
-              items, off = [], 0
-              while True:
+              # eBay's "total" can be far too low on a page (seen: 199 for 435 listings), so never stop on it:
+              # step by the page size until a page comes back empty with no "next" link.
+              items, seen, off = [], set(), 0
+              while off < 10000:
                   p = get(tok, "/buy/browse/v1/item_summary/search",
                           {"category_ids": CATEGORY, "filter": f"sellers:{{{SELLER}}}", "limit": 200, "offset": off})
                   b = p.get("itemSummaries", [])
-                  items += b
-                  off += len(b)
-                  if not b or off >= p.get("total", 0) or off >= 10000:
-                      return items
+                  for s in b:
+                      if s.get("itemId") not in seen:
+                          seen.add(s.get("itemId"))
+                          items.append(s)
+                  if not b and not p.get("next"):
+                      break
+                  off += 200
+              return items
 
 
           def legacy(s):
@@ -235,6 +241,10 @@ jobs:
               by_id = {str(c.get("ebayItemId")): c for c in old.get("cards", []) if c.get("ebayItemId")}
               tok = token(cid, secret)
               listings = active(tok)
+              found = sum(1 for s in listings if legacy(s) in by_id)
+              if len(by_id) >= 20 and found < 0.7 * len(by_id):
+                  sys.exit(f"Only {found} of the shop's {len(by_id)} listings came back from eBay; looks like a partial "
+                           "pull, so cards.json was not touched.")
               if not listings and len(by_id) >= 3:
                   sys.exit(f"eBay returned 0 active listings but the shop has {len(by_id)}; not touching cards.json.")
               cards, added, skipped = [], [], []

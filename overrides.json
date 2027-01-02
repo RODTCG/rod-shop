@@ -1,10 +1,31 @@
 {
  "_note": "Corrections from the Sales tracker; applied by .github/workflows/ebay-sync.yml after each eBay pull.",
+ "940002620629": {
+  "rarity": "Holo Rare"
+ },
+ "940007675533": {
+  "rarity": "Holo Rare"
+ },
+ "278444058899": {
+  "rarity": "Special Illustration Rare"
+ },
+ "278444058902": {
+  "rarity": "Special Illustration Rare"
+ },
+ "278444058938": {
+  "rarity": "Rare Holo V"
+ },
+ "940002620628": {
+  "rarity": "Promo"
+ },
+ "940002626177": {
+  "rarity": "Promo"
+ },
  "940007675506": {
   "set": "Perfect Order"
  },
  "940007675522": {
-  "set": "Chaos Rising"
+  "set": "Deck Exclusives"
  },
  "940007675557": {
   "rarity": "Radiant Rare"
@@ -24,19 +45,16 @@
  "940032336563": {
   "set": "ME: Mega Evolution Promo"
  },
- "940002626177": {
-  "rarity": "Holo Rare"
- },
- "940002620629": {
-  "rarity": "Holo Rare"
- },
- "940002620628": {
-  "rarity": "Holo Rare"
- },
- "940007675533": {
-  "rarity": "Holo Rare"
- },
  "940064110267": {
-  "set": "Phantasmal Flames"
+  "set": "Prize Pack Series Cards"
+ },
+ "940072009106": {
+  "name": "Pokemon TCG Delta Reign Reverse Holos & Holos You Pick Complete Your Set NM"
+ },
+ "940072381510": {
+  "name": "Pokemon TCG Delta Reign Common & Uncommon You Pick Complete Your Set NM"
+ },
+ "940197416586": {
+  "name": "Pokemon Delta Reign 50 Card Lot Common & Uncommon NM Bulk"
  }
 }
